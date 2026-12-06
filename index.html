@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бизнесопора — кабинет, в котором видно каждый шаг заявки</title>
+<meta name="description" content="Кабинет клиента Бизнесопоры: заявка на банковскую гарантию, движение по банкам, доп-запросы, документы и выдача — на одном экране.">
+<meta property="og:title" content="Бизнесопора — заявка в банк. Видно каждый шаг.">
+<meta property="og:description" content="Портал для банковских гарантий: подача, веер банков, статусы, документы и выдача в одном кабинете.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/manrope-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="header" id="header">
+  <div class="header__in">
+    <a class="brand" href="#top" aria-label="Бизнесопора — на главную">
+      <span class="brand__mark">Б</span>
+      <span class="brand__word">Бизнесопора</span>
+      <span class="brand__tag">кабинет</span>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="#app">Кабинет</a>
+      <a href="#route">Маршрут</a>
+      <a href="#products">Продукты</a>
+      <a href="#trust">Безопасность</a>
+    </nav>
+    <div class="header__side">
+      <span class="status"><i></i>портал онлайн</span>
+      <button class="btn btn--ghost btn--sm" data-open-app>Войти</button>
+      <a class="btn btn--blue btn--sm" href="#access">Получить доступ</a>
+      <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mmenu" id="mmenu" hidden>
+  <nav>
+    <a href="#app"><span>01</span>Кабинет</a>
+    <a href="#route"><span>02</span>Маршрут</a>
+    <a href="#products"><span>03</span>Продукты</a>
+    <a href="#trust"><span>04</span>Безопасность</a>
+    <a href="#access"><span>05</span>Доступ</a>
+  </nav>
+  <div class="mmenu__foot">
+    <button class="btn btn--blue" data-open-app>Войти в кабинет</button>
+    <a class="mmenu__phone" href="tel:+74950000000">+7 495 000-00-00</a>
+  </div>
+</div>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" data-theme="light">
+    <div class="hero__grid" aria-hidden="true"></div>
+    <div class="wrap hero__wrap">
+      <div class="hero__copy">
+        <p class="kicker reveal"><span class="kicker__dot"></span>Кабинет клиента · 44-ФЗ / 223-ФЗ</p>
+        <h1 class="hero__h1 reveal" style="--d:60ms">Заявка в банк.<br>Видно <span class="mark">каждый шаг</span>.</h1>
+        <p class="hero__lede reveal" style="--d:140ms">Подайте заявку, смотрите, как её рассматривают банки, отвечайте на доп-запросы и получайте гарантию в одном кабинете. Без звонков «ну что там?».</p>
+        <div class="hero__actions reveal" style="--d:220ms">
+          <a class="btn btn--blue" href="#app">Посмотреть кабинет</a>
+          <a class="btn btn--ghost" href="#access">Получить доступ</a>
+        </div>
+        <ul class="hero__chips reveal" style="--d:300ms">
+          <li>Автозаполнение по ИНН</li>
+          <li>Статусы банков</li>
+          <li>Документы в одном месте</li>
+        </ul>
+      </div>
+
+      <!-- HERO APP -->
+      <div class="hero__app reveal" style="--d:180ms" aria-label="Демонстрация кабинета">
+        <div class="window window--hero">
+          <div class="window__bar">
+            <span class="window__dots"><i></i><i></i><i></i></span>
+            <span class="window__url">cabinet.businessopora.ru / deals / BG-2481</span>
+            <span class="window__demo">демо</span>
+          </div>
+          <div class="app">
+            <div class="app__top">
+              <span class="app__logo"><i>Б</i> Бизнесопора</span>
+              <span class="app__top-status"><i></i>онлайн</span>
+              <span class="app__avatar">МК</span>
+            </div>
+            <div class="deal">
+              <div class="deal__head">
+                <div>
+                  <p class="deal__id">BG-2481 · 44-ФЗ</p>
+                  <h2 class="deal__title">Обеспечение контракта</h2>
+                </div>
+                <span class="pill pill--blue">в работе</span>
+              </div>
+              <div class="deal__nums">
+                <div><span>Сумма гарантии</span><b>12 400 000 ₽</b></div>
+                <div><span>Срок</span><b>8 месяцев</b></div>
+                <div><span>Банков</span><b>4</b></div>
+              </div>
+              <div class="track">
+                <div class="track__fill"></div>
+                <div class="track__step is-done"><i></i><span>Подача</span></div>
+                <div class="track__step is-done"><i></i><span>Банки</span></div>
+                <div class="track__step is-now"><i></i><span>Доп-запрос</span></div>
+                <div class="track__step"><i></i><span>Согласование</span></div>
+                <div class="track__step"><i></i><span>Выдача</span></div>
+              </div>
+              <ul class="banks-mini">
+                <li><span class="bank-mono">А</span><span class="banks-mini__name">Банк А</span><span class="tag tag--go">одобрено · 9,8%</span></li>
+                <li><span class="bank-mono">Б</span><span class="banks-mini__name">Банк Б</span><span class="tag tag--wait">доп-запрос</span></li>
+                <li><span class="bank-mono">В</span><span class="banks-mini__name">Банк В</span><span class="tag tag--go">на рассмотрении</span></li>
+                <li><span class="bank-mono">Г</span><span class="banks-mini__name">Банк Г</span><span class="tag tag--muted">отказ</span></li>
+              </ul>
+              <div class="next">
+                <span class="next__ico">→</span>
+                <div><b>Следующий шаг</b><p>Загрузить анкету по запросу банка Б</p></div>
+                <button class="btn btn--ink btn--xs" data-app-tab="docs">Открыть</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="float-note float-note--a"><i></i>статус обновился</div>
+      </div>
+    </div>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span><i class="s-done"></i>BG-2481 · банк А · одобрено</span>
+        <span><i class="s-wait"></i>BG-2481 · банк Б · доп-запрос</span>
+        <span><i class="s-done"></i>BG-2480 · согласовано</span>
+        <span><i class="s-go"></i>BG-2479 · гарантия выдана</span>
+        <span><i class="s-done"></i>BG-2481 · банк А · одобрено</span>
+        <span><i class="s-wait"></i>BG-2481 · банк Б · доп-запрос</span>
+        <span><i class="s-done"></i>BG-2480 · согласовано</span>
+        <span><i class="s-go"></i>BG-2479 · гарантия выдана</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- APP DEMO -->
+  <section class="section appsec" id="app" data-theme="light">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker reveal">Кабинет</p>
+        <h2 class="h2 reveal" style="--d:50ms">Один экран вместо<br>десяти звонков</h2>
+        <p class="sec-head__lede reveal" style="--d:100ms">Заявка, банки, документы, организация и переписка — рядом. Ниже настоящий сценарий: переключайте разделы, как это делает клиент.</p>
+      </div>
+
+      <div class="appdemo reveal" style="--d:80ms">
+        <div class="appdemo__shell">
+          <div class="appdemo__rail">
+            <div class="appdemo__rail-brand"><span>Б</span>Бизнесопора</div>
+            <button class="railbtn is-on" data-tab="deal"><span class="railbtn__ico">01</span>Заявка<i class="badge">1</i></button>
+            <button class="railbtn" data-tab="docs"><span class="railbtn__ico">02</span>Документы<i class="badge badge--amber">2</i></button>
+            <button class="railbtn" data-tab="org"><span class="railbtn__ico">03</span>Организация</button>
+            <button class="railbtn" data-tab="chat"><span class="railbtn__ico">04</span>Чат<i class="badge">1</i></button>
+            <div class="appdemo__rail-foot">
+              <span class="appdemo__hint">демо-режим</span>
+              <span class="appdemo__user">МК · ООО «Вектор»</span>
+            </div>
+          </div>
+
+          <div class="appdemo__main">
+            <div class="appdemo__bar">
+              <span class="appdemo__crumbs" id="crumbs">Заявка · BG-2481</span>
+              <span class="appdemo__live"><i></i>данные обновляются</span>
+            </div>
+
+            <!-- DEAL -->
+            <div class="panel is-on" data-panel="deal">
+              <div class="panel__head">
+                <div>
+                  <p class="panel__eyebrow">BG-2481 · Обеспечение контракта</p>
+                  <h3 class="panel__title">12 400 000 ₽ <span>· 8 месяцев</span></h3>
+                </div>
+                <div class="panel__actions">
+                  <span class="pill pill--blue">4 банка</span>
+                  <button class="btn btn--ghost btn--xs">Выгрузить</button>
+                </div>
+              </div>
+
+              <div class="tiles">
+                <div class="tile"><span class="tile__n">3</span><span class="tile__l">в работе</span></div>
+                <div class="tile tile--amber"><span class="tile__n">1</span><span class="tile__l">доп-запрос</span></div>
+                <div class="tile tile--lime"><span class="tile__n">2</span><span class="tile__l">одобрено</span></div>
+                <div class="tile"><span class="tile__n">1</span><span class="tile__l">отказ</span></div>
+              </div>
+
+              <div class="fan">
+                <div class="fan__head"><b>Движение по банкам</b><span>обновлено 14:32</span></div>
+                <div class="bankrow">
+                  <span class="bank-mono bank-mono--lg">А</span>
+                  <div class="bankrow__main"><b>Банк А</b><span>заявка № 2481-А · 11:20</span></div>
+                  <span class="tag tag--go">одобрено · 9,8%</span>
+                  <span class="bankrow__chev">›</span>
+                </div>
+                <div class="bankrow bankrow--attention">
+                  <span class="bank-mono bank-mono--lg">Б</span>
+                  <div class="bankrow__main"><b>Банк Б</b><span>нужна анкета и справка — до 08.12</span></div>
+                  <span class="tag tag--wait">доп-запрос</span>
+                  <span class="bankrow__chev">›</span>
+                </div>
+                <div class="bankrow">
+                  <span class="bank-mono bank-mono--lg">В</span>
+                  <div class="bankrow__main"><b>Банк В</b><span>заявка № 2481-В · 12:05</span></div>
+                  <span class="tag tag--blue">на рассмотрении</span>
+                  <span class="bankrow__chev">›</span>
+                </div>
+                <div class="bankrow">
+                  <span class="bank-mono bank-mono--lg">Г</span>
+                  <div class="bankrow__main"><b>Банк Г</b><span>причина: профиль контракта</span></div>
+                  <span class="tag tag--muted">отказ</span>
+                  <span class="bankrow__chev">›</span>
+                </div>
+              </div>
+
+              <div class="action">
+                <div class="action__ico">!</div>
+                <div><b>Требуется действие</b><p>Банк Б просит анкету и справку об отсутствии задолженности.</p></div>
+                <button class="btn btn--ink btn--xs" data-app-tab="docs">К документам</button>
+              </div>
+            </div>
+
+            <!-- DOCS -->
+            <div class="panel" data-panel="docs">
+              <div class="panel__head">
+                <div>
+                  <p class="panel__eyebrow">BG-2481 · пакет документов</p>
+                  <h3 class="panel__title">4 из 7 готово</h3>
+                </div>
+                <div class="panel__actions"><span class="pill pill--amber">2 запроса</span></div>
+              </div>
+
+              <div class="progress"><span style="width:57%"></span></div>
+
+              <div class="docs">
+                <div class="doc"><span class="doc__ico">✓</span><div class="doc__main"><b>Устав компании</b><span>PDF · 3,2 МБ</span></div><span class="tag tag--go">проверен</span></div>
+                <div class="doc"><span class="doc__ico">✓</span><div class="doc__main"><b>Отчётность за 2025</b><span>PDF · 1,8 МБ</span></div><span class="tag tag--go">проверен</span></div>
+                <div class="doc"><span class="doc__ico">✓</span><div class="doc__main"><b>ЕГРЮЛ</b><span>PDF · 420 КБ</span></div><span class="tag tag--blue">загружен</span></div>
+                <div class="doc doc--need"><span class="doc__ico">!</span><div class="doc__main"><b>Анкета банка Б</b><span>запросил банк Б · до 08.12</span></div><button class="btn btn--ink btn--xs">Загрузить</button></div>
+                <div class="doc doc--need"><span class="doc__ico">!</span><div class="doc__main"><b>Справка об отсутствии задолженности</b><span>запросил банк Б · до 08.12</span></div><button class="btn btn--ink btn--xs">Загрузить</button></div>
+                <div class="doc"><span class="doc__ico">✓</span><div class="doc__main"><b>Паспорт директора</b><span>PDF · 1,1 МБ</span></div><span class="tag tag--go">проверен</span></div>
+                <div class="doc"><span class="doc__ico">◷</span><div class="doc__main"><b>Проект гарантии</b><span>ждём от банка А</span></div><span class="tag tag--muted">ожидание</span></div>
+              </div>
+              <p class="panel__note">Один и тот же пакет виден менеджеру и банку. Повторно загружать не нужно.</p>
+            </div>
+
+            <!-- ORG -->
+            <div class="panel" data-panel="org">
+              <div class="panel__head">
+                <div>
+                  <p class="panel__eyebrow">Организация</p>
+                  <h3 class="panel__title">ООО «Вектор»</h3>
+                </div>
+                <div class="panel__actions"><span class="tag tag--go">действует</span></div>
+              </div>
+
+              <div class="org">
+                <div class="org__mono">В</div>
+                <dl class="org__facts">
+                  <div><dt>ИНН</dt><dd>7700000000</dd></div>
+                  <div><dt>ОГРН</dt><dd>1157746000000</dd></div>
+                  <div><dt>Директор</dt><dd>Иванов И. И.</dd></div>
+                  <div><dt>Регион</dt><dd>Москва</dd></div>
+                </dl>
+                <div class="org__source"><span class="live-dot"></span>заполнено по ИНН из реестра</div>
+              </div>
+
+              <div class="checks">
+                <div class="checks__head"><b>Проверки</b><span>обновлены сегодня</span></div>
+                <div class="check"><span class="check__ok">✓</span>Не в реестре недобросовестных поставщиков</div>
+                <div class="check"><span class="check__ok">✓</span>Нет признаков банкротства</div>
+                <div class="check"><span class="check__ok">✓</span>Нет массового адреса руководителя</div>
+                <div class="check"><span class="check__warn">!</span>Есть 2 исполнительных производства — <b>4,1 млн ₽</b></div>
+              </div>
+              <div class="org__docs"><b>Документы компании</b><span>7 файлов · 12,4 МБ</span><button class="btn btn--ghost btn--xs">Открыть</button></div>
+            </div>
+
+            <!-- CHAT -->
+            <div class="panel" data-panel="chat">
+              <div class="panel__head">
+                <div>
+                  <p class="panel__eyebrow">BG-2481 · чат</p>
+                  <h3 class="panel__title">Менеджер и помощник</h3>
+                </div>
+                <div class="panel__actions"><span class="tag tag--blue">онлайн</span></div>
+              </div>
+
+              <div class="chat">
+                <div class="msg msg--them"><span class="msg__who">Анна · менеджер</span><p>Банк Б просит анкету и справку об отсутствии задолженности. Дедлайн — 8 декабря.</p><span class="msg__time">14:20</span></div>
+                <div class="msg msg--ai"><span class="msg__who">Помощник <i>AI</i></span><p>Справку можно получить в ФНС за один день. Анкету банка я заполнил по данным компании — проверьте суммы и подпишите.</p><span class="msg__time">14:21</span></div>
+                <div class="msg msg--me"><p>Справку загрузил, анкету проверю до вечера.</p><span class="msg__time">14:26</span></div>
+                <div class="msg msg--them msg--file"><span class="msg__who">Анна · менеджер</span><div class="file"><span>PDF</span><div><b>anketa-bank-b.pdf</b><small>заполнена · 2,4 МБ</small></div></div><span class="msg__time">14:27</span></div>
+              </div>
+              <div class="composer"><span>Написать сообщение…</span><button class="btn btn--ink btn--xs">Отправить</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="appnotes">
+        <div class="appnote reveal"><span>01</span><b>Заявка и веер банков</b><p>Одна заявка уходит в несколько банков. Видно, кто рассматривает, кто просит документы и кто уже одобрил.</p></div>
+        <div class="appnote reveal" style="--d:60ms"><span>02</span><b>Документы и доп-запросы</b><p>Единый чек-лист: что уже проверено, что нужно банку и до какой даты. Без «пришлите всё ещё раз».</p></div>
+        <div class="appnote reveal" style="--d:120ms"><span>03</span><b>Организация по ИНН</b><p>Реквизиты и проверки подтягиваются из реестров. Видно и хорошее, и риск-флаги — до подачи.</p></div>
+        <div class="appnote reveal" style="--d:180ms"><span>04</span><b>Чат и помощник</b><p>Переписка привязана к заявке. Помощник собирает черновики и подсказывает, чего не хватает.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROUTE (horizontal pinned) -->
+  <section class="route" id="route" data-theme="dark">
+    <div class="wrap route__intro">
+      <p class="kicker reveal">Маршрут заявки</p>
+      <h2 class="h2 reveal" style="--d:50ms">Пять шагов.<br>Ни одного «где-то в банке».</h2>
+      <p class="sec-head__lede reveal" style="--d:100ms">Маршрут едет вбок — как и заявка: от подачи до гарантии. Листайте дальше.</p>
+    </div>
+
+    <div class="route__pin" id="routePin">
+      <div class="route__sticky">
+        <div class="wrap route__top">
+          <span class="route__count"><b id="routeNum">01</b> / 05</span>
+          <span class="route__hint">scroll ↓ = шаг →</span>
+          <span class="route__swipe">свайп →</span>
+        </div>
+
+        <div class="route__viewport" id="routeViewport">
+          <div class="route__track" id="routeTrack">
+            <article class="rstep">
+              <div class="rstep__txt">
+                <p class="rstep__k">01 · Подача</p>
+                <h3>ИНН и номер закупки.<br>Остальное подтянется.</h3>
+                <p>Вводите два поля — карточка компании и данные закупки заполняются из реестров. Проверяете и отправляете.</p>
+                <ul><li>без анкеты на сорок листов</li><li>данные закупки — из ЕИС</li><li>черновик сохраняется</li></ul>
+              </div>
+              <div class="rstep__demo">
+                <div class="mini">
+                  <div class="mini__bar">Новая заявка</div>
+                  <div class="mini__body">
+                    <label>ИНН</label>
+                    <div class="field is-filled">7700000000 <span class="field__ok">✓</span></div>
+                    <label>№ закупки</label>
+                    <div class="field is-filled">0373100000123000123 <span class="field__ok">✓</span></div>
+                    <div class="autofill">
+                      <span class="autofill__ico">✦</span>
+                      <div><b>Заполнено автоматически</b><span>заказчик, предмет, НМЦК, срок</span></div>
+                    </div>
+                    <div class="mini__row"><span>НМЦК</span><b>18 200 000 ₽</b></div>
+                    <div class="mini__row"><span>Сумма гарантии</span><b>12 400 000 ₽</b></div>
+                    <button class="btn btn--blue btn--xs">Отправить в банки</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="rstep">
+              <div class="rstep__txt">
+                <p class="rstep__k">02 · Веер банков</p>
+                <h3>Одна заявка —<br>несколько банков.</h3>
+                <p>Не ждёте ответа одного банка, чтобы попробовать второй. Видно каждый ответ и цену.</p>
+                <ul><li>сравнение ставок</li><li>единый пакет документов</li><li>история по каждому банку</li></ul>
+              </div>
+              <div class="rstep__demo">
+                <div class="mini">
+                  <div class="mini__bar">Движение по банкам</div>
+                  <div class="mini__body mini__body--tight">
+                    <div class="fan-line"><span class="bank-mono">А</span><b>Банк А</b><span class="tag tag--go">одобрено · 9,8%</span></div>
+                    <div class="fan-line fan-line--amber"><span class="bank-mono">Б</span><b>Банк Б</b><span class="tag tag--wait">доп-запрос</span></div>
+                    <div class="fan-line"><span class="bank-mono">В</span><b>Банк В</b><span class="tag tag--blue">рассмотрение</span></div>
+                    <div class="fan-line"><span class="bank-mono">Г</span><b>Банк Г</b><span class="tag tag--muted">отказ</span></div>
+                    <div class="fan-sum"><span>Лучшее предложение</span><b>9,8% · банк А</b></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="rstep">
+              <div class="rstep__txt">
+                <p class="rstep__k">03 · Доп-запрос</p>
+                <h3>Банк просит документ.<br>Понятно какой и когда.</h3>
+                <p>Запрос падает в чек-лист заявки, а не в переписку. Видно, что загрузить и до какой даты.</p>
+                <ul><li>срок от банка</li><li>файл привязан к заявке</li><li>напоминание до дедлайна</li></ul>
+              </div>
+              <div class="rstep__demo">
+                <div class="mini">
+                  <div class="mini__bar">Требуется действие</div>
+                  <div class="mini__body">
+                    <div class="alert">
+                      <span class="alert__ico">!</span>
+                      <div><b>Банк Б · доп-запрос</b><span>анкета и справка об отсутствии задолженности</span></div>
+                    </div>
+                    <div class="deadline"><span>Срок</span><b>8 декабря, 18:00</b><span class="deadline__left">осталось 2 дня</span></div>
+                    <div class="doc doc--need"><span class="doc__ico">!</span><div class="doc__main"><b>Анкета банка</b><span>шаблон от банка</span></div><button class="btn btn--ink btn--xs">Загрузить</button></div>
+                    <div class="doc doc--need"><span class="doc__ico">!</span><div class="doc__main"><b>Справка ФНС</b><span>PDF</span></div><button class="btn btn--ink btn--xs">Загрузить</button></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="rstep">
+              <div class="rstep__txt">
+                <p class="rstep__k">04 · Согласование</p>
+                <h3>Проект гарантии —<br>на вашей стороне.</h3>
+                <p>Банк присылает условия. Вы видите сумму, срок, комиссию и проект гарантии. Согласуете одной кнопкой.</p>
+                <ul><li>редакция и дата</li><li>правки — до согласования</li><li>история версий</li></ul>
+              </div>
+              <div class="rstep__demo">
+                <div class="mini">
+                  <div class="mini__bar">Проект гарантии</div>
+                  <div class="mini__body">
+                    <div class="terms">
+                      <div><span>Банк</span><b>Банк А</b></div>
+                      <div><span>Сумма</span><b>12 400 000 ₽</b></div>
+                      <div><span>Срок</span><b>8 месяцев</b></div>
+                      <div><span>Комиссия</span><b>9,8%</b></div>
+                    </div>
+                    <div class="file file--wide"><span>PDF</span><div><b>garantia-bank-a.pdf</b><small>проект · 1,2 МБ · 06.12</small></div></div>
+                    <button class="btn btn--lime btn--xs btn--full">Согласовано</button>
+                    <p class="mini__micro">Нажимая, вы согласуете редакцию от 06.12.2026</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="rstep">
+              <div class="rstep__txt">
+                <p class="rstep__k">05 · Выдача</p>
+                <h3>Гарантия в кабинете.<br>История — в карточке.</h3>
+                <p>Гарантия и все документы остаются в заявке. Их не нужно искать в почте через полгода.</p>
+                <ul><li>скачать в любой момент</li><li>срок и сумма перед глазами</li><li>следующая заявка — из карточки</li></ul>
+              </div>
+              <div class="rstep__demo">
+                <div class="mini">
+                  <div class="mini__bar">Гарантия выдана</div>
+                  <div class="mini__body">
+                    <div class="issued"><span class="issued__ico">✓</span><div><b>BG-2481 · выдана</b><span>Банк А · 12 400 000 ₽ · до 06.08.2027</span></div></div>
+                    <div class="file file--wide"><span>PDF</span><div><b>garantia-2481.pdf</b><small>электронная гарантия · 860 КБ</small></div></div>
+                    <div class="mini__row"><span>Комиссия</span><b>1 215 200 ₽</b></div>
+                    <div class="mini__row"><span>Статус</span><b class="txt-lime">исполняется</b></div>
+                    <button class="btn btn--ghost btn--xs btn--full">Скачать пакет</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="wrap route__bottom">
+          <div class="route__bar"><span id="routeBar"></span></div>
+          <div class="route__dots" id="routeDots"><i class="is-on"></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARISON -->
+  <section class="section compare" data-theme="light">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker reveal">Разница</p>
+        <h2 class="h2 reveal" style="--d:50ms">Где заявка —<br>там и ответ</h2>
+      </div>
+      <div class="table reveal" style="--d:80ms">
+        <div class="table__row table__row--head"><span>Вопрос</span><span>Обычно</span><span>В кабинете</span></div>
+        <div class="table__row"><span>Где сейчас заявка?</span><span>в чате, в почте, у менеджера</span><span class="is-good">статус по каждому банку</span></div>
+        <div class="table__row"><span>Что просит банк?</span><span>«перезвоните, уточним»</span><span class="is-good">чек-лист и дедлайн</span></div>
+        <div class="table__row"><span>Сколько ждать?</span><span>«в процессе»</span><span class="is-good">дата и следующий шаг</span></div>
+        <div class="table__row"><span>Где документы?</span><span>в переписке и на почте</span><span class="is-good">в карточке заявки</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="section products" id="products" data-theme="light">
+    <div class="wrap">
+      <div class="sec-head sec-head--split">
+        <div>
+          <p class="kicker reveal">Продукты</p>
+          <h2 class="h2 reveal" style="--d:50ms">Один вход.<br>Четыре инструмента.</h2>
+        </div>
+        <p class="sec-head__lede reveal" style="--d:100ms">Гарантии — полностью в кабинете. Счёт, кредит и факторинг подключаем под ту же заявку и ту же карточку компании — без четырёх личных кабинетов.</p>
+      </div>
+
+      <div class="prodlist">
+        <a class="prod reveal" href="#access"><span class="prod__n">01</span><div><b>Банковские гарантии</b><p>Заявка в несколько банков, движение по каждому, документы и выдача.</p></div><span class="prod__tag">в кабинете</span><span class="prod__arrow">→</span></a>
+        <a class="prod reveal" style="--d:50ms" href="#access"><span class="prod__n">02</span><div><b>Расчётный счёт</b><p>Счёт под контракт: платежи, поступления и менеджер, который знает вашу заявку.</p></div><span class="prod__tag">под задачу</span><span class="prod__arrow">→</span></a>
+        <a class="prod reveal" style="--d:100ms" href="#access"><span class="prod__n">03</span><div><b>Кредитование</b><p>Лимит под подтверждённый контракт и график под поступления.</p></div><span class="prod__tag">под задачу</span><span class="prod__arrow">→</span></a>
+        <a class="prod reveal" style="--d:150ms" href="#access"><span class="prod__n">04</span><div><b>Факторинг</b><p>Оплата по поставке сегодня, а отсрочка заказчика — не ваша проблема.</p></div><span class="prod__tag">под задачу</span><span class="prod__arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST -->
+  <section class="section trust" id="trust" data-theme="dark">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker reveal">Доступ и данные</p>
+        <h2 class="h2 reveal" style="--d:50ms">Кабинет —<br>для своих</h2>
+      </div>
+      <div class="trust__grid">
+        <div class="trust__item reveal"><span class="trust__n">01</span><h3>Доступ по ролям</h3><p>Клиент видит свою компанию и свои заявки. Чужие сделки недоступны — не только в интерфейсе, но и на уровне API.</p></div>
+        <div class="trust__item reveal" style="--d:60ms"><span class="trust__n">02</span><h3>История действий</h3><p>Кто и когда изменил статус, загрузил документ или согласовал условия. Восстанавливается картина, а не «так получилось».</p></div>
+        <div class="trust__item reveal" style="--d:120ms"><span class="trust__n">03</span><h3>Документы в карточке</h3><p>Пакет хранится при заявке и компании. Скачать можно в любой момент, даже когда контракт уже исполняется.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACCESS -->
+  <section class="access" id="access" data-theme="dark">
+    <div class="wrap access__wrap">
+      <div class="access__copy">
+        <p class="kicker kicker--light reveal">Доступ</p>
+        <h2 class="h2 reveal" style="--d:50ms">Откройте кабинет<br>под свою задачу</h2>
+        <p class="access__lede reveal" style="--d:100ms">Оставьте контакт — вернёмся с доступом и коротким разговором о заявке. Или сразу посмотрите демо выше: там всё, кроме ваших данных.</p>
+        <div class="access__contacts reveal" style="--d:160ms">
+          <a href="tel:+74950000000">+7 495 000-00-00</a>
+          <a href="mailto:hello@businessopora.ru">hello@businessopora.ru</a>
+        </div>
+      </div>
+      <form class="form reveal" style="--d:80ms" id="accessForm" novalidate>
+        <div class="form__row"><label for="f-name">Имя</label><input id="f-name" name="name" type="text" placeholder="Как к вам обращаться" autocomplete="name" required></div>
+        <div class="form__row"><label for="f-phone">Телефон</label><input id="f-phone" name="phone" type="tel" placeholder="+7 ___ ___-__-__" autocomplete="tel" required></div>
+        <div class="form__row"><label for="f-company">Компания или ИНН</label><input id="f-company" name="company" type="text" placeholder="Необязательно"></div>
+        <button class="btn btn--lime btn--full" type="submit">Получить доступ</button>
+        <p class="form__note">Демонстрационный макет: данные не отправляются.</p>
+        <p class="form__status" id="accessStatus" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__wrap">
+    <div class="footer__brand">
+      <a class="brand" href="#top"><span class="brand__mark">Б</span><span class="brand__word">Бизнесопора</span></a>
+      <p>Банковские гарантии, РКО, кредитование и факторинг. Кабинет клиента.</p>
+    </div>
+    <nav class="footer__nav" aria-label="Разделы">
+      <a href="#app">Кабинет</a><a href="#route">Маршрут</a><a href="#products">Продукты</a><a href="#trust">Безопасность</a>
+    </nav>
+    <div class="footer__legal"><p>© 2026 Бизнесопора</p><p>Демонстрационный макет. Реквизиты и политика — перед публикацией.</p></div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
