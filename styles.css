@@ -111,9 +111,9 @@ ul,ol,dl{margin:0;padding:0;list-style:none}
 .mmenu__phone{font-family:var(--mono);font-size:13px;color:var(--muted)}
 
 /* ============ HERO ============ */
-.hero{position:relative;padding:132px 0 0;overflow:hidden}
+.hero{position:relative;padding:116px 0 0;overflow:hidden;display:flex;flex-direction:column;min-height:100svh}
 .hero__grid{position:absolute;inset:0;background-image:linear-gradient(to right,rgba(62,95,142,.09) 1px,transparent 1px),linear-gradient(to bottom,rgba(62,95,142,.09) 1px,transparent 1px);background-size:82px 82px;mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.45) 62%,transparent 92%);-webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.45) 62%,transparent 92%);pointer-events:none}
-.hero__wrap{position:relative;display:grid;grid-template-columns:1.02fr 1.08fr;gap:48px;align-items:center;padding-bottom:64px}
+.hero__wrap{position:relative;display:grid;grid-template-columns:1.02fr 1.08fr;gap:48px;align-items:center;padding-bottom:44px;flex:1}
 .hero__copy{max-width:580px}
 .hero__h1{font-size:clamp(40px,5vw,64px);margin-top:20px;letter-spacing:-.06em;line-height:.96}
 .hero__copy{max-width:610px}
